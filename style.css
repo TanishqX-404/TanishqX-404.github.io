@@ -1,0 +1,498 @@
+/* A corner of the internet.
+   Warm paper background, serif foundation, one quiet accent colour.
+   Edit the colour variables first if you want a different mood. */
+
+:root {
+  --paper: #f6f1e7;
+  --paper-deep: #efe7d6;
+  --ink: #1f1b16;
+  --muted: #6b6258;
+  --rule: #d9cfbd;
+  --accent: #8c4a2a;
+  --accent-soft: #e6d7c0;
+  --note: #6f4f2f;
+  --visited: #6d4a5c;
+  --todo-bg: #efe2c8;
+  --serif: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --sans: "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+@media (max-width: 560px) {
+  body { font-size: 18px; }
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.3rem 0.6rem;
+  z-index: 10;
+}
+
+/* Placeholder text: visible on purpose so nothing gets published by accident */
+.todo {
+  background: var(--todo-bg);
+  color: #5a4330;
+  font-style: italic;
+  padding: 0 0.2em;
+  border-bottom: 1px dashed var(--accent);
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+main section { padding: 2.25rem 0; }
+
+hr.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* ---------- Header / nav ---------- */
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-size: 1rem;
+}
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--ink); }
+.nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Typography ---------- */
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0.2rem 0 0.6rem;
+}
+
+h2 {
+  font-variant: small-caps;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+p { margin: 0 0 1rem; max-width: 64ch; }
+
+.lede {
+  font-size: 1.12em;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hand {
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--note);
+}
+
+.meta {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Home hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: 2.75rem;
+  align-items: start;
+  padding-top: 2.5rem;
+}
+
+.hero-photo {
+  margin: 0.4rem 0 0;
+  padding: 8px 8px 0;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-photo figcaption {
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  color: var(--note);
+  text-align: center;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.welcome {
+  font-family: var(--hand);
+  font-size: 1.7rem;
+  color: var(--accent);
+  margin: 1.2rem 0 0;
+  transform: rotate(-1deg);
+  transform-origin: left center;
+}
+
+.quote {
+  margin: 1.4rem 0 0;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid var(--accent-soft);
+}
+.quote p {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+}
+
+.affil {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Lately ---------- */
+
+.lately {
+  border-left: 2px solid var(--accent-soft);
+  padding: 0.2rem 0 0.2rem 1.3rem;
+  margin: 0;
+}
+.lately dt {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.lately dd {
+  margin: 0 0 0.85rem;
+}
+
+/* ---------- Outside the computer (asymmetric) ---------- */
+
+.outside {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+  align-items: start;
+}
+
+.out-photo {
+  grid-column: 1 / span 7;
+  margin: 0;
+}
+.out-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  padding: 4px;
+  background: #fffdf8;
+}
+.out-photo figcaption {
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--note);
+  margin-top: 0.4rem;
+}
+
+.out-side {
+  grid-column: 8 / span 5;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.out-travel {
+  margin: 0;
+  width: 78%;
+  justify-self: end;
+}
+.out-travel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  padding: 3px;
+  background: #fffdf8;
+}
+.out-travel figcaption {
+  font-family: var(--hand);
+  font-size: 1.1rem;
+  color: var(--note);
+  margin-top: 0.3rem;
+}
+
+.out-block {
+  border-top: 1px dotted var(--rule);
+  padding-top: 0.9rem;
+}
+.out-block p:last-child { margin-bottom: 0; }
+
+/* ---------- Experiences (stories as rows, not cards) ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px dotted var(--rule);
+}
+.row:last-child { border-bottom: 1px dotted var(--rule); }
+.row .meta { padding-top: 0.2rem; }
+
+/* ---------- Things I build (workbench) ---------- */
+
+.bench {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bench li {
+  padding: 0.75rem 0 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.bench li:first-child { padding-top: 0; }
+.bench p { margin-bottom: 0.3rem; }
+
+/* ---------- Random bits ---------- */
+
+.favs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.55rem 1.4rem;
+  margin: 0;
+}
+.favs dt {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.favs dd { margin: 0; }
+
+/* ---------- Galleries ---------- */
+
+.gallery {
+  columns: 2 260px;
+  column-gap: 1.4rem;
+  margin: 0 0 1rem;
+}
+.gallery figure {
+  break-inside: avoid;
+  margin: 0 0 1.6rem;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  padding: 4px;
+  background: #fffdf8;
+}
+.gallery figcaption {
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--note);
+  margin-top: 0.35rem;
+  line-height: 1.25;
+}
+
+.group-title {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Adventures journal ---------- */
+
+.entry {
+  margin: 0 0 2.75rem;
+}
+.entry h2 {
+  font-variant: normal;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0.2rem 0 0.3rem;
+}
+.entry-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.entry-photos figure {
+  margin: 0;
+}
+.entry-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  padding: 4px;
+  background: #fffdf8;
+}
+.entry-photos figure:first-child {
+  grid-column: 1 / -1;
+}
+.entry-photos figcaption {
+  font-family: var(--hand);
+  font-size: 1.1rem;
+  color: var(--note);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Notes ---------- */
+
+.note-entry {
+  padding: 1.4rem 0;
+  border-top: 1px dotted var(--rule);
+}
+.note-entry:first-of-type { border-top: 0; padding-top: 0.5rem; }
+
+/* ---------- Footer ---------- */
+
+.site-foot {
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 1rem;
+}
+.thanks {
+  font-family: var(--hand);
+  font-size: 1.9rem;
+  color: var(--accent);
+  margin: 0 0 0.2rem;
+  line-height: 1.1;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0.8rem 0 1rem;
+}
+.foot-links a { color: var(--ink); }
+.updated {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    padding-top: 1.8rem;
+  }
+  .hero-photo { width: 200px; }
+
+  .outside { display: block; }
+  .out-photo { margin-bottom: 1.6rem; }
+  .out-travel { width: 85%; margin: 0 0 1.4rem auto; }
+
+  .row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .row .meta { padding-top: 0; }
+
+  .favs { grid-template-columns: 1fr; gap: 0.1rem; }
+  .favs dt { margin-top: 0.6rem; }
+
+  .entry-photos { grid-template-columns: 1fr; }
+  .entry-photos figure:first-child { grid-column: auto; }
+}
+
+@media (max-width: 560px) {
+  .wrap { padding: 1.4rem 1.1rem 2.5rem; }
+  .lately { padding-left: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .nav, .skip-link { display: none; }
+  a { color: #000; text-decoration: none; }
+}
